@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DocEngine Hero Preview</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+:root {
+  --primary: #1e9df1;
+  --primary-dim: rgba(30,157,241,0.15);
+  --primary-glow: rgba(30,157,241,0.25);
+  --primary-ring: rgba(30,157,241,0.12);
+  --bg: #ffffff;
+  --bg-card: #f7f8f8;
+  --fg: #0f1419;
+  --fg-muted: #536471;
+  --border: #e1eaef;
+  --radius-btn: 999px;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  --shadow-primary: 0 0 40px var(--primary-dim);
+}
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+  padding: 9rem 2.5rem 5rem;
+}
+.hero-bg {
+  position: absolute; inset: 0;
+  pointer-events: none; overflow: hidden;
+}
+.hero-mesh {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 50%, var(--primary-ring), transparent 60%),
+    radial-gradient(ellipse 40% 40% at 80% 20%, rgba(30,157,241,0.06), transparent 50%);
+}
+
+/* Floating assets */
+.floating-asset {
+  position: absolute;
+  pointer-events: auto;
+  filter: blur(2px);
+  opacity: 0;
+  transform: scale(0.92);
+  animation: floatFadeIn 0.8s ease-out forwards, floatIdle 10s ease-in-out infinite;
+  transition: filter 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              opacity 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94),
+              transform 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+.floating-asset:hover {
+  filter: blur(0px) !important;
+  opacity: 0.75 !important;
+  transform: scale(1.05) !important;
+}
+.floating-asset img {
+  width: 100%; height: auto;
+  object-fit: contain;
+  pointer-events: none;
+  user-select: none;
+}
+
+@keyframes floatFadeIn {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 0.45; transform: scale(1); }
+}
+@keyframes floatIdle {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -12px; }
+}
+
+.fa-1 { top: 18%; left: -2%; width: 280px; animation-delay: 0.2s, 0.2s; animation-duration: 0.8s, 11s; }
+.fa-2 { top: 10%; right: 18%; width: 200px; animation-delay: 0.5s, 0.5s; animation-duration: 0.8s, 9s; }
+.fa-3 { top: 5%; left: 22%; width: 180px; animation-delay: 0.8s, 0.8s; animation-duration: 0.8s, 13s; }
+.fa-4 { top: 65%; right: -1%; width: 260px; animation-delay: 0.4s, 0.4s; animation-duration: 0.8s, 10s; }
+.fa-5 { bottom: 12%; left: 5%; width: 220px; animation-delay: 0.7s, 0.7s; animation-duration: 0.8s, 12s; }
+.fa-6 { top: 38%; right: 6%; width: 190px; animation-delay: 1.0s, 1.0s; animation-duration: 0.8s, 14s; }
+
+/* Hero content */
+.hero-inner {
+  position: relative; z-index: 2;
+  display: flex; align-items: center;
+  justify-content: space-between;
+  width: 100%; max-width: 1200px; margin: 0 auto;
+  gap: 3rem;
+}
+.hero-content { max-width: 680px; flex: 1; }
+
+/* Badge */
+.badge {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.3rem 0.85rem;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--bg-card);
+  font-size: 0.75rem; color: var(--fg-muted);
+  letter-spacing: 0.05em; text-transform: uppercase;
+  margin-bottom: 1.75rem;
+  opacity: 0; animation: fadeUp 0.7s ease forwards 0.2s;
+}
+.badge-dot {
+  width: 6px; height: 6px; border-radius: 50%;
+  background: var(--primary);
+  animation: badgePulse 2s ease-in-out infinite;
+}
+@keyframes badgePulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(1.4)} }
+
+/* Headline */
+.hero-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6.5vw, 5.8rem);
+  font-weight: 800; line-height: 1.02;
+  letter-spacing: -0.035em;
+  margin-bottom: 1.4rem;
+  opacity: 0; animation: fadeUp 0.7s ease forwards 0.4s;
+}
+.hero-h1 .line { display: block; color: var(--fg); }
+.hero-h1 .accent {
+  display: block; color: var(--primary);
+  position: relative;
+}
+.hero-h1 .accent::after {
+  content: ''; position: absolute;
+  left: 0; bottom: -2px; right: 0; height: 3px;
+  background: var(--primary); border-radius: 2px; opacity: 0.35;
+}
+.hero-sub {
+  font-size: 1.05rem; color: var(--fg-muted); font-weight: 300;
+  max-width: 480px; line-height: 1.75; margin-bottom: 2.25rem;
+  opacity: 0; animation: fadeUp 0.7s ease forwards 0.6s;
+}
+.hero-cta {
+  display: flex; gap: 0.875rem; flex-wrap: wrap; align-items: center;
+  opacity: 0; animation: fadeUp 0.7s ease forwards 0.8s;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.75rem 1.75rem;
+  background: var(--primary); color: #fff;
+  border: none; border-radius: var(--radius-btn);
+  font-family: var(--font-body); font-size: 0.95rem; font-weight: 500;
+  cursor: pointer; text-decoration: none;
+  box-shadow: var(--shadow-primary);
+  transition: opacity 0.2s, transform 0.2s;
+}
+.btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+.btn-outline {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.65rem 1.4rem;
+  border: 1px solid var(--border); border-radius: var(--radius-btn);
+  background: transparent; color: var(--fg);
+  font-family: var(--font-body); font-size: 0.9rem;
+  text-decoration: none; cursor: pointer;
+  transition: border-color 0.2s, color 0.2s;
+}
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+/* Stats */
+.hero-stats {
+  display: flex; gap: 2.5rem; flex-wrap: wrap;
+  margin-top: 3.5rem; padding-top: 2.5rem;
+  border-top: 1px solid var(--border);
+  opacity: 0; animation: fadeUp 0.7s ease forwards 1s;
+}
+.stat { display: flex; flex-direction: column; gap: 0.15rem; }
+.stat-n {
+  font-family: var(--font-display); font-size: 2.1rem;
+  font-weight: 800; letter-spacing: -0.04em; color: var(--fg);
+  line-height: 1;
+}
+.stat-n em { color: var(--primary); font-style: normal; }
+.stat-l { font-size: 0.78rem; color: var(--fg-muted); max-width: 120px; line-height: 1.4; }
+
+@keyframes fadeUp {
+  from { opacity:0; transform:translateY(22px); }
+  to   { opacity:1; transform:translateY(0); }
+}
+
+@media (max-width: 960px) {
+  .hero { padding: 8rem 1.5rem 4rem; }
+}
+@media (max-width: 560px) {
+  .hero-stats { gap: 1.75rem; }
+  .hero-cta { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<section class="hero">
+  <div class="hero-bg">
+    <div class="hero-mesh"></div>
+
+    <!-- Floating SVG Assets (replacing the old pill/ellipse shapes) -->
+    <div class="floating-asset fa-1">
+      <img src="assets/1.svg" alt="" draggable="false">
+    </div>
+    <div class="floating-asset fa-2">
+      <img src="assets/4.svg" alt="" draggable="false">
+    </div>
+    <div class="floating-asset fa-3">
+      <img src="assets/10.svg" alt="" draggable="false">
+    </div>
+    <div class="floating-asset fa-4">
+      <img src="assets/3.svg" alt="" draggable="false">
+    </div>
+    <div class="floating-asset fa-5">
+      <img src="assets/18.svg" alt="" draggable="false">
+    </div>
+    <div class="floating-asset fa-6">
+      <img src="assets/19.svg" alt="" draggable="false">
+    </div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="badge">
+        <div class="badge-dot"></div>
+        Webdesign · Nur für Zahnarztpraxen
+      </div>
+      <h1 class="hero-h1">
+        <span class="line">Ihre Patienten</span>
+        <span class="line">googeln. Was</span>
+        <span class="accent">finden sie?</span>
+      </h1>
+      <p class="hero-sub">
+        Wir analysieren, modernisieren und sichern Ihre digitale Präsenz — spezialisiert ausschließlich auf Zahnarztpraxen in Deutschland.
+      </p>
+      <div class="hero-cta">
+        <a href="#" class="btn-primary">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Kostenloser Website-Check
+        </a>
+        <a href="#" class="btn-outline">Leistungen ansehen →</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-n">78<em>%</em></div>
+          <div class="stat-l">der Zahnarzt-Sites haben kritische Mängel</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">3<em>s</em></div>
+          <div class="stat-l">bis Patienten die Seite verlassen</div>
+        </div>
+        <div class="stat">
+          <div class="stat-n">100<em>%</em></div>
+          <div class="stat-l">Fokus auf Zahnarztpraxen</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</body>
+</html>
