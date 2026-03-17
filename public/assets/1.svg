@@ -1,0 +1,7 @@
+<svg viewBox="0 0 200 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Tooth outline -->
+  <path d="M100 20C78 20 60 42 56 70C51 105 49 136 52 166C55 186 62 200 73 207C78 210 83 206 86 198C89 186 91 174 92 162C94 150 98 145 100 145C102 145 106 150 108 162C109 174 111 186 114 198C117 206 122 210 127 207C138 200 145 186 148 166C151 136 149 105 144 70C140 42 122 20 100 20Z" stroke="#1e9df1" stroke-width="2" fill="none" opacity="0.7"/>
+  <circle cx="80" cy="72" r="4" stroke="#1e9df1" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <circle cx="120" cy="72" r="4" stroke="#1e9df1" stroke-width="1.5" fill="none" opacity="0.5"/>
+  <circle cx="100" cy="52" r="5" fill="#1e9df1" opacity="0.25"/>
+</svg>

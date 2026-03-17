@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #1e9df1;
+  --primary-dim: rgba(30, 157, 241, 0.15);
+  --primary-glow: rgba(30, 157, 241, 0.25);
+  --primary-ring: rgba(30, 157, 241, 0.12);
+  --bg: #ffffff;
+  --bg-card: #f7f8f8;
+  --fg: #0f1419;
+  --fg-muted: #536471;
+  --border: #e1eaef;
+  --radius-card: 1.3rem;
+  --radius-btn: 999px;
+  --font-display: "Syne", sans-serif;
+  --font-body: "DM Sans", sans-serif;
+  --red: #f4212e;
+  --red-bg: rgba(244, 33, 46, 0.1);
+  --yellow: #f7b928;
+  --yellow-bg: rgba(247, 185, 40, 0.1);
+  --green: #00b87a;
+  --green-bg: rgba(0, 184, 122, 0.1);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.06), 0 4px 16px rgba(0, 0, 0, 0.04);
+  --shadow-primary: 0 0 40px var(--primary-dim);
+}
+
+.dark {
+  --bg: #000000;
+  --bg-card: #17181c;
+  --fg: #e7e9ea;
+  --fg-muted: #72767a;
+  --border: #242628;
+  --primary-dim: rgba(30, 157, 241, 0.12);
+  --primary-glow: rgba(30, 157, 241, 0.3);
+  --primary-ring: rgba(30, 157, 241, 0.15);
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.3), 0 4px 16px rgba(0, 0, 0, 0.2);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+  transition: background 0.3s, color 0.3s;
+  overflow-x: hidden;
+}

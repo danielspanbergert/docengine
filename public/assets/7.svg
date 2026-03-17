@@ -1,0 +1,7 @@
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Lock / DSGVO -->
+  <rect x="55" y="90" width="90" height="80" rx="10" stroke="#1e9df1" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M75 90V65C75 42 87 30 100 30C113 30 125 42 125 65V90" stroke="#1e9df1" stroke-width="2" fill="none" opacity="0.5"/>
+  <circle cx="100" cy="125" r="8" stroke="#1e9df1" stroke-width="2" fill="none" opacity="0.4"/>
+  <line x1="100" y1="133" x2="100" y2="148" stroke="#1e9df1" stroke-width="2" stroke-linecap="round" opacity="0.4"/>
+</svg>

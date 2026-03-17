@@ -1,0 +1,7 @@
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Chat / communication -->
+  <path d="M30 50C30 40 38 32 48 32H132C142 32 150 40 150 50V110C150 120 142 128 132 128H80L50 155V128H48C38 128 30 120 30 110V50Z" stroke="#1e9df1" stroke-width="2" fill="none" opacity="0.5"/>
+  <rect x="55" y="62" width="70" height="6" rx="3" fill="#1e9df1" opacity="0.2"/>
+  <rect x="55" y="80" width="50" height="6" rx="3" fill="#1e9df1" opacity="0.15"/>
+  <rect x="55" y="98" width="60" height="6" rx="3" fill="#1e9df1" opacity="0.12"/>
+</svg>

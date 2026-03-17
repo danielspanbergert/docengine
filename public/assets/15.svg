@@ -1,0 +1,5 @@
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Lightning bolt / speed -->
+  <path d="M115 20L55 110H95L80 180L150 85H108L115 20Z" stroke="#1e9df1" stroke-width="2" fill="none" opacity="0.55"/>
+  <path d="M115 20L55 110H95L80 180L150 85H108L115 20Z" fill="#1e9df1" opacity="0.08"/>
+</svg>

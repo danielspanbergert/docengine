@@ -1,0 +1,5 @@
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Star / rating -->
+  <path d="M100 25L118 72H168L128 102L143 150L100 122L57 150L72 102L32 72H82L100 25Z" stroke="#1e9df1" stroke-width="2" fill="none" opacity="0.6"/>
+  <path d="M100 50L110 78H140L116 96L124 124L100 108L76 124L84 96L60 78H90L100 50Z" fill="#1e9df1" opacity="0.12"/>
+</svg>
