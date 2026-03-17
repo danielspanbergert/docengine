@@ -1,0 +1,7 @@
+<svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Dental mirror -->
+  <circle cx="100" cy="60" r="40" stroke="#1e9df1" stroke-width="2" fill="none" opacity="0.5"/>
+  <circle cx="100" cy="60" r="28" stroke="#1e9df1" stroke-width="1" fill="none" opacity="0.25"/>
+  <line x1="100" y1="100" x2="100" y2="185" stroke="#1e9df1" stroke-width="3" stroke-linecap="round" opacity="0.45"/>
+  <ellipse cx="100" cy="60" rx="15" ry="10" fill="#1e9df1" opacity="0.08"/>
+</svg>
